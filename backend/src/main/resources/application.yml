@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/factory_yield
+    username: factory
+    password: factory
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+  data:
+    mongodb:
+      host: mongo
+      port: 27017
+      database: factory_yield
+
+jwt:
+  secret: "this_is_a_demo_jwt_secret_key_32_chars_min"
+  expiration-minutes: 480
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,prometheus"
